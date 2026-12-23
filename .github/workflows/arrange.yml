@@ -9,15 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Move files into folders
+      - name: Move data files into folders
         run: |
-          mkdir -p data scripts .github/workflows
+          mkdir -p data scripts
           for f in bootstrap entry event-status fixtures history leagues live matchcentre meta picks transfers; do
             if [ -f "$f.json" ]; then git mv "$f.json" "data/$f.json"; fi
           done
           if [ -f refresh.mjs ]; then git mv refresh.mjs scripts/refresh.mjs; fi
-          if [ -f refresh-data.yml ]; then git mv refresh-data.yml .github/workflows/refresh-data.yml; fi
-          git rm -f .github/workflows/arrange.yml || true
           git config user.name "mohamed3olwi-arch"
           git config user.email "234889890+mohamed3olwi-arch@users.noreply.github.com"
           git add -A
